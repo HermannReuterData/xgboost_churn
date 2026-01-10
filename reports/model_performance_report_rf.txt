@@ -1,0 +1,56 @@
+
+================================================================================
+RANDOM FOREST CHURN PREDICTION MODEL - FINAL REPORT
+================================================================================
+
+DATA SPLIT STRATEGY:
+  Train Period:    Mar 1 2019 - Oct 31 2019 (features cutoff)
+  Tuning Period:   Oct 31 2019 - Dec 31 2019 (60-day validation window)
+  Test Period:     Dec 31 2019 - Feb 29 2020 (60-day test window)
+
+HYPERPARAMETER OPTIMIZATION:
+  Method:          Optuna (Tree-structured Parzen Estimator)
+  Trials:          50
+  Best AUC (Tuning): 0.9047
+
+BEST HYPERPARAMETERS:
+  n_estimators: 364
+  max_depth: 18
+  min_samples_split: 3
+  min_samples_leaf: 2
+  max_features: sqrt
+  bootstrap: True
+  criterion: entropy
+
+TEST SET PERFORMANCE:
+  Sample Size:     4,454 customers
+  Actual Churned:  2,025 (45.5%)
+  Actual Active:   2,429 (54.5%)
+
+PRIMARY METRICS:
+  Accuracy:        0.8415
+  Precision:       0.8118
+  Recall:          0.8479
+  Specificity:     0.8361
+  F1-Score:        0.8295
+
+ERROR RATES:
+  False Positive Rate (FPR): 0.1639
+  False Negative Rate (FNR): 0.1521
+
+AUC METRICS:
+  ROC-AUC:         0.9212
+  PR-AUC:          0.9148
+
+DERIVED METRICS:
+  MCC (Matthews):  0.6821
+  Balanced Acc:    0.8420
+  Youden's J:      0.6840
+
+CONFUSION MATRIX (Test Set):
+  TN (Correct Active):      2,031
+  FP (False Alarm Active):  398
+  FN (Missed Churned):      308
+  TP (Correct Churned):     1,717
+
+================================================================================

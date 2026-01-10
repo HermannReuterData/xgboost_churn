@@ -1,0 +1,52 @@
+
+================================================================================
+XGBOOST CHURN PREDICTION MODEL - FINAL REPORT
+================================================================================
+
+DATA SPLIT STRATEGY:
+  Train Period:    Mar 1 2019 - Oct 31 2019 (features cutoff)
+  Tuning Period:   Oct 31 2019 - Dec 31 2019 (60-day validation window)
+  Test Period:     Dec 31 2019 - Feb 29 2020 (60-day test window)
+
+DATASET SIZES:
+  Train:           3,255 customers
+  Tuning:          4,064 customers
+  Test:            4,454 customers
+
+HYPERPARAMETER OPTIMIZATION:
+  Method:          Optuna (Tree-structured Parzen Estimator)
+  Trials:          50
+  Best AUC (Tuning): 0.9027
+
+TEST SET PERFORMANCE:
+  Sample Size:     4,454 customers
+  Actual Churned:  2,025 (45.5%)
+  Actual Active:   2,429 (54.5%)
+
+PRIMARY METRICS:
+  Accuracy:        0.8386
+  Precision:       0.8063 (How many predicted churned were correct)
+  Recall:          0.8489 (How many actual churned we detected)
+  Specificity:     0.8300 (How many actual active we correctly identified)
+  F1-Score:        0.8270
+
+ERROR RATES:
+  False Positive Rate (FPR): 0.1700 (Type I Error)
+  False Negative Rate (FNR): 0.1511 (Type II Error)
+
+AUC METRICS:
+  ROC-AUC:         0.9214
+  PR-AUC:          0.9158
+
+DERIVED METRICS:
+  MCC (Matthews):  0.6767
+  Balanced Acc:    0.8394
+  Youden's J:      0.6789
+
+CONFUSION MATRIX (Test Set):
+  TN (Correct Active):      2,016
+  FP (False Alarm Active):  413
+  FN (Missed Churned):      306
+  TP (Correct Churned):     1,719
+
+================================================================================
